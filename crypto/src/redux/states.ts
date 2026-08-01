@@ -171,11 +171,10 @@ export const stateSlice = createSlice({
         name: action.payload.name,
         portfolio: [],
       };
+      
 
       users.push(newUser);
       saveUsersToStorage(users);
-
-      // Auto-login after signup
       localStorage.setItem("crypto_active_user_id", newUser.id);
       state.user = newUser;
       state.portfolio = [];
@@ -244,7 +243,6 @@ export const stateSlice = createSlice({
         state.portfolio.push(action.payload);
       }
 
-      // Sync active user's portfolio back to storage
       const users = getUsersFromStorage();
       const userIndex = users.findIndex((u) => u.id === state.user?.id);
       if (userIndex >= 0) {
@@ -260,7 +258,7 @@ export const stateSlice = createSlice({
         (item) => item.id !== action.payload
       );
 
-      // Sync active user's portfolio back to storage
+
       const users = getUsersFromStorage();
       const userIndex = users.findIndex((u) => u.id === state.user?.id);
       if (userIndex >= 0) {
